@@ -1,0 +1,70 @@
+﻿<Page x:Class="WpfApp5.Pages.AdminPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WpfApp5.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="AdminPage">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="90"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Товары" FontSize="30"  HorizontalAlignment="Center"/>
+        <Button Name="Deletebtn" Content="Удалить" Width="60" HorizontalAlignment="Left" Grid.Row="0" Click="Deletebtn_Click"/>
+        <ComboBox Name="FiltCmb" Grid.Row="1" Width="110" HorizontalAlignment="Left" DisplayMemberPath="name" SelectionChanged="FiltCmb_SelectionChanged"/>
+        <ComboBox Name="SortCmb" Grid.Row="1" Width="110" HorizontalAlignment="Center" SelectionChanged="SortCmb_SelectionChanged">
+            <ComboBoxItem Content="Все диапазоны"/>
+            <ComboBoxItem Content="0-10.99"/>
+            <ComboBoxItem Content="11-14.99"/>
+            <ComboBoxItem Content=">15"/>
+        </ComboBox>
+        <TextBox Name="SearchTb" Grid.Row="1" Width="110" HorizontalAlignment="Right" TextChanged="SearchTb_TextChanged"/>
+        <ListView ItemsSource="{Binding products}" Grid.Row="2" Name="productLs" MouseDoubleClick="productLs_MouseDoubleClick">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Black" BorderThickness="2">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="300"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border BorderBrush="Black" BorderThickness="2" Grid.Column="0">
+                                <Image>
+                                    <Image.Source>
+                                        <Binding Path="image">
+                                            <Binding.TargetNullValue>
+                                                <ImageSource>/re/picture.png</ImageSource>
+                                            </Binding.TargetNullValue>
+                                        </Binding>
+                                    </Image.Source>
+                                </Image>
+                            </Border>
+                            <Border BorderBrush="Black" BorderThickness="2" Grid.Column="1">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding name, StringFormat={}Имя {0}}"/>
+                                    <TextBlock Text="{Binding Proizvods.name, StringFormat={}Производитель {0}}"/>
+                                    <TextBlock Text="{Binding Suppliers.name, StringFormat={}поставщик {0}}"/>
+                                    <TextBlock Text="{Binding price, StringFormat={}Цена {0}}"/>
+                                    <TextBlock Text="{Binding Units.name, StringFormat={}Eдизм {0}}"/>
+                                    <TextBlock Text="{Binding count, StringFormat={}колво {0}}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border BorderBrush="Black" BorderThickness="2" Grid.Column="2">
+                                <TextBlock Text="{Binding sale, StringFormat={}скидка {0}}"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <Image Grid.Row="0"  Source="/re/icon.png" Stretch="Fill" Margin="60,0,680,0" />
+        <Button Margin="139,0,590,0" Content="Добавить"  Name="Add" Click="Add_Click"/>
+        <Button Margin="544,0,185,0" Content="Заказы"  Name="Order" Click="Order_Click" />
+    </Grid>
+</Page>
